@@ -77,6 +77,12 @@ def get_sentiment(text: str) -> str:
 
 @app.post("/sentiment")
 def sentiment(req: SentimentRequest):
+
+    with open("debug.txt", "a", encoding="utf-8") as f:
+        f.write("\n\n--- REQUEST ---\n")
+        for s in req.sentences:
+            f.write(s + "\n")
+
     return {
         "results": [
             {
