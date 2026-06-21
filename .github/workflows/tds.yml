@@ -1,0 +1,12 @@
+name: TDS Action
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 24f2001074@ds.study.iitm.ac.in
+        run: echo "Hello TDS"
