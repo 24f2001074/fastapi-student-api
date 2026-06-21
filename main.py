@@ -50,23 +50,28 @@ def get_sentiment(text: str) -> str:
     text = text.lower()
 
     happy_words = [
-        "love", "great", "awesome", "excellent",
-        "good", "happy", "amazing", "wonderful",
-        "fantastic", "best", "like", "enjoy"
+        "love","great","awesome","excellent","good","happy","amazing",
+        "wonderful","fantastic","best","like","enjoy","excited",
+        "pleased","delighted","joy","joyful","brilliant","perfect",
+        "super","nice","positive","glad","thank","thanks","success",
+        "successful","beautiful","fun","favorite"
     ]
 
     sad_words = [
-        "hate", "terrible", "awful", "bad",
-        "sad", "worst", "horrible", "angry",
-        "upset", "disappointed", "poor"
+        "hate","terrible","awful","bad","sad","worst","horrible",
+        "angry","upset","disappointed","poor","annoyed","depressed",
+        "unhappy","negative","problem","issue","failure","failed",
+        "boring","useless","disaster","pain","regret","frustrated",
+        "dislike","cry","crying","broken","sucks","suck"
     ]
 
-    if any(word in text for word in happy_words):
+    happy_count = sum(word in text for word in happy_words)
+    sad_count = sum(word in text for word in sad_words)
+
+    if happy_count > sad_count:
         return "happy"
-
-    if any(word in text for word in sad_words):
+    if sad_count > happy_count:
         return "sad"
-
     return "neutral"
 
 
