@@ -1,14 +1,15 @@
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
-import csv
 from pydantic import BaseModel
+import csv
 
 app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_methods=["GET"],
+    allow_credentials=True,
+    allow_methods=["*"],
     allow_headers=["*"],
 )
 
@@ -22,6 +23,12 @@ with open("q-fastapi.csv", newline="", encoding="utf-8") as f:
             "class": row["class"]
         })
 
+
+@app.get("/")
+def root():
+    return {"status": "ok"}
+
+
 @app.get("/api")
 def get_students(class_: list[str] | None = Query(None, alias="class")):
     if class_:
@@ -34,20 +41,24 @@ def get_students(class_: list[str] | None = Query(None, alias="class")):
 
     return {"students": students}
 
+
 class SentimentRequest(BaseModel):
     sentences: list[str]
+
 
 def get_sentiment(text: str) -> str:
     text = text.lower()
 
     happy_words = [
         "love", "great", "awesome", "excellent",
-        "good", "happy", "amazing", "wonderful"
+        "good", "happy", "amazing", "wonderful",
+        "fantastic", "best", "like", "enjoy"
     ]
 
     sad_words = [
         "hate", "terrible", "awful", "bad",
-        "sad", "worst", "horrible", "angry"
+        "sad", "worst", "horrible", "angry",
+        "upset", "disappointed", "poor"
     ]
 
     if any(word in text for word in happy_words):
@@ -58,14 +69,15 @@ def get_sentiment(text: str) -> str:
 
     return "neutral"
 
+
 @app.post("/sentiment")
 def sentiment(req: SentimentRequest):
     return {
         "results": [
             {
-                "sentence": s,
-                "sentiment": get_sentiment(s)
+                "sentence": sentence,
+                "sentiment": get_sentiment(sentence)
             }
-            for s in req.sentences
+            for sentence in req.sentences
         ]
     }
